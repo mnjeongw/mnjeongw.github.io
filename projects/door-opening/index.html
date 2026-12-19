@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Final Project Presentation - JeongWon (Jade) Moon</title>
+    <meta name="author" content="JeongWon (Jade) Moon">
+    <meta name="description" content="Stagewise Reward Shaping for Single Policy Door Opening on a Bimanual Robot. Final project presentation slides.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="../../stylesheet.css">
+    <style>
+      .deck { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+      .deck-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-bottom: 20px; }
+      .slide { position: relative; margin-bottom: 16px; border: 1px solid #ddd; overflow: hidden; }
+      .slide img { display: block; width: 100%; height: auto; }
+      .slide video { position: absolute; object-fit: fill; }
+      .slide .credit { position: absolute; }
+    </style>
+  </head>
+
+  <body>
+    <main class="deck">
+      <div class="deck-top">
+        <a href="../../index.html">&larr; JeongWon (Jade) Moon</a>
+        <a href="https://drive.google.com/file/d/1vsUtVwaAx6sdLISbeYTTnazXGKjjL9Kg/view">Original slides (PowerPoint)</a>
+      </div>
+      <div class="slide" id="slide-1">
+        <img src="slides/01.webp" width="1920" height="1080" alt="Slide 1: Stagewise Reward Shaping for Single Policy Door Opening on a Bimanual Robot Presenter: JeongWon (Jade) Moon1 Mentors: Dongyun Kang2, Prof. Hae-Won Park2 1Johns Hopkins University 2Korea Advanced Institute of Science &amp; Technology">
+      </div>
+      <div class="slide" id="slide-2">
+        <img src="slides/02.webp" width="1920" height="1080" alt="Slide 2: Motivation The door opening sequence naturally splits into phases (Reach, Grasp, Unlatch, Pull, Hold) Study whether those phases can live inside a single policy, rather than a policy per phase Learn the full sequence from dense reward shaping alone (no demonstrations) Produce slow, deliberate motion Image source: “Atlas opening a door,” Fig. 19, ResearchGate">
+        <a class="credit" href="https://www.researchgate.net/figure/Atlas-opening-a-door_fig19_323812901" aria-label="Image source: Atlas opening a door, Fig. 19, ResearchGate" style="left:5.08%;top:84.1%;width:40.4%;height:5.5%"></a>
+      </div>
+      <div class="slide" id="slide-3">
+        <img src="slides/03.webp" width="1920" height="1080" alt="Slide 3: Task / Platform Task: Approach a latched door; grasp the handle; rotate it past the latch release; swing the door open; hold it. One policy for the entire sequence Robot: Raipal (bimanual, 18 DoF, fixed torso, Piper gripper on each arm) Simulation: Isaac Sim 5.1 / Isaac Lab 2.3, 2048 parallel environments Learning: PPO (rsl_rl)" loading="lazy">
+      </div>
+      <div class="slide" id="slide-4">
+        <img src="slides/04.webp" width="1920" height="1080" alt="Slide 4: Observation Space Component Dim Description Component Dim Description Joint positions 18 Scaled DoF positions Left hand position 3 End-effector position (left) Joint velocities 18 Scaled DoF velocities Stage indicator 5 One-hot encoding of current stage Hinge angle 1 Door opening angle Finger contact force 2 Scaled right-finger contact force (magnitude) Handle angle 1 Handle rotation angle Previous action 18 Last commanded action Grasp point 3 Target grasp position Handle in gripper frame 3 Handle position relative to gripper Right hand position 3 End-effector position (right) Gripper handle relative rotation 6 Gripper–handle relative rotation (6D) Total 81" loading="lazy">
+      </div>
+      <div class="slide" id="slide-5">
+        <img src="slides/05.webp" width="1920" height="1080" alt="Slide 5: Action Space Property Value Dimension 18 Range [-1, 1]18 Joint target ranges R1_flexion (0, 1.85) L1_flexion (0.0, 0.0) R2_adduction (-0.6, 0.48) L2_adduction (0.0, 0.0) R3_rotation (0.0, 2.0) L3_rotation (0.0, 0.0) R4_elbow (0.0, 1.7) L4_elbow (0.0, 0.0) R5_roll (-1.57, 1.57) L5_roll (0.0, 0.0) R6_pitch (-1.57, 1.57) L6_pitch (0.0, 0.0) R7_yaw (-0.785, 0.785) L7_yaw (0.0, 0.0) R_joint7 (0.0, 0.035) L_joint7 (0.0, 0.0) R_joint8 (-0.035,0.0) L_joint8 (0.0, 0.0)" loading="lazy">
+      </div>
+      <div class="slide" id="slide-6">
+        <img src="slides/06.webp" width="1920" height="1080" alt="Slide 6: Stage Decomposition Stage 0 REACH: Right arm approaches the handle Stage 1 GRASP: Gripper closes on the handle Stage 2 UNLATCH: Rotate the handle to release the latch Stage 3 PULL: Right arm pulls the door open Stage 4 HOLD: Keep the door open" loading="lazy">
+      </div>
+      <div class="slide" id="slide-7">
+        <img src="slides/07.webp" width="1920" height="1080" alt="Slide 7: Stagewise Reward Design Stage 0 REACH (r_max: 1.0) Stage 1 GRASP (r_max: 1.0) Stage 2 UNLATCH (r_max: 1.0) Stage 3 PULL (r_max: 1.0) Stage 4 HOLD (r_max: 1.0) Task Reward Reach (0.4681) Orientation (0.2979) Open gripper (0.0851) Reach (0.30) Orientation (0.20) + Grasp (0.25) + Close gripper (0.25) - Open gripper Reach (0.25) Orientation (0.10) Grasp (0.10) Close gripper (0.05) + Unlatch (0.30) + Press (0.20) - Close gripper Reach (0.20) Grasp (0.15) Close gripper (0.05) + Orient roll (0.10) + Hinge angle (0.20) + Hinge velocity (0.10) + Track (0.20) - Orientation Reach (0.20) Grasp (0.15) Close gripper (0.05) Orient roll (0.10) + Hold (0.50) - Hinge angle - Hinge velocity Penalty Joint vel penalty (0.001) Action smoothness (0.003) End effector speed (0.2) Bonus Stage transition bonus [ + 90, + 150, + 200, + 150 ] rtot = rtask * exp(rpenalty) + rstage_transition" loading="lazy">
+      </div>
+      <div class="slide" id="slide-8">
+        <img src="slides/08.webp" width="1920" height="1080" alt="Slide 8: Stage Advancement Requirements Stage 0 →Stage 1 (REACH → GRASP) Stage 1 → Stage 2 (GRASP → UNLATCH) Stage 2 → Stage 3 (UNLATCH → PULL) Stage 3 → Stage 4 (PULL → HOLD) Reach Distance &lt; 0.05 m Orientation θpoint &lt;= 20° (target: 90°) θrolll &lt;= 15° (target: 0°) Open gripper qjoint_7 , qjoint_7 &gt;= 0.025 End Effector Speed vee &lt;= 0.10 Reach Distance &lt; 0.05 m Grasp force Fjoint_7, Fjoint_7 &gt; 2.0 N Orientation θpoint &lt;= 20° (target: 90°) θrolll &lt;= 15° (target: 0°) End Effector Speed vee &lt;= 0.10 Reach Distance &lt; 0.05 m Grasp force Fjoint_7, Fjoint_7 &gt; 2.0 N Handle angle θhandle &gt; 34° (Fully turned: 45°) Reach Distance &lt; 0.05 m Grasp force Fjoint_7, Fjoint_7 &gt; 2.0 N Hinge angle θhinge &gt; 85° Stage advances only after 6 consecutive control steps meet the requirements" loading="lazy">
+      </div>
+      <div class="slide" id="slide-9">
+        <img src="slides/09.webp" width="1920" height="1080" alt="Slide 9: Problem 1: Reward Cliffs Stage transitions create a reward cliff Transition R_task (before) r_task (after) Δ per step Stage 0 → 1 0.692 0.315 -0.377 Stage 1 → 2 0.905 0.131 -0.774 Stage 2 → 3 0.756 0.164 -0.592 Stage 3 → 4 By 4000 iterations the agent stops making GRASP → UNLATCH transition it had learned by 2000." loading="lazy">
+        <video src="clips/09-0.mp4" style="left:65.839%;top:26.446%;width:28.271%;height:48.480%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-10">
+        <img src="slides/10.webp" width="1920" height="1080" alt="Slide 10: Fix 1: Stage Advancement Bonus With stage advancement bonus, the agent keeps advancing through the sequence. Frequency: 60 Hz Episode length: 10 sec Total: 600 control steps per episode γ = 0.995 Stage bonus per-step compensation: Δ = per-step reward drop at the transition N = control steps left in the episode" loading="lazy">
+        <video src="clips/10-0.mp4" style="left:57.114%;top:24.433%;width:28.271%;height:48.480%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-11">
+        <img src="slides/11.webp" width="1920" height="1080" alt="Slide 11: Problem 2: Bonus Exploitation The stage bonus makes rushing profitable. 300 iterations 1000 iterations" loading="lazy">
+        <video src="clips/11-0.mp4" style="left:21.005%;top:37.461%;width:25.591%;height:47.347%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/11-1.mp4" style="left:53.404%;top:37.461%;width:25.591%;height:47.347%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-12">
+        <img src="slides/12.webp" width="1920" height="1080" alt="Slide 12: Fix 2: Speed Conditioned Termination v_target = clip(reach distance, 0.05, 0.8) m/s End effector speed" loading="lazy">
+      </div>
+      <div class="slide" id="slide-13">
+        <img src="slides/13.webp" width="1920" height="1080" alt="Slide 13: Fix 2: Speed Conditioned Termination" loading="lazy">
+      </div>
+      <div class="slide" id="slide-14">
+        <img src="slides/14.webp" width="1920" height="1080" alt="Slide 14: Fix 2: Speed Conditioned Termination With a 6 step grace, the agent brakes every 3rd step to keep the counter alive. 1000 iterations 8000 iterations" loading="lazy">
+        <video src="clips/14-0.mp4" style="left:8.562%;top:34.204%;width:27.658%;height:49.537%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/14-1.mp4" style="left:37.419%;top:34.204%;width:27.658%;height:49.537%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-15">
+        <img src="slides/15.webp" width="1920" height="1080" alt="Slide 15: Fix 2: Speed Conditioned Termination With a 6 step grace, the agent brakes every 3rd step to keep the counter alive." loading="lazy">
+      </div>
+      <div class="slide" id="slide-16">
+        <img src="slides/16.webp" width="1920" height="1080" alt="Slide 16: Fix 2: Speed Conditioned Termination 4000 iterations 8000 iterations Terminating on the first overspeed step makes the agent reach the handle within the speed limit every episode." loading="lazy">
+        <video src="clips/16-0.mp4" style="left:19.981%;top:35.913%;width:29.382%;height:51.570%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/16-1.mp4" style="left:50.637%;top:35.913%;width:29.382%;height:51.570%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-17">
+        <img src="slides/17.webp" width="1920" height="1080" alt="Slide 17: Results Policy without a hard speed constraint" loading="lazy">
+        <video src="clips/17-0.mp4" style="left:20.369%;top:25.427%;width:59.263%;height:59.263%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-18">
+        <img src="slides/18.webp" width="1920" height="1080" alt="Slide 18: Results Stage 0 &gt; Stage 1 Stage 0 &gt; Stage 1 &gt; Stage 2 Stage 0 &gt; Stage 1 &gt; Stage 2 &gt; Stage 3 Policy with a hard speed constraint" loading="lazy">
+        <video src="clips/18-0.mp4" style="left:35.567%;top:27.672%;width:29.174%;height:42.233%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/18-1.mp4" style="left:3.628%;top:27.672%;width:29.174%;height:42.233%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/18-2.mp4" style="left:67.197%;top:27.672%;width:29.174%;height:42.233%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-19">
+        <img src="slides/19.webp" width="1920" height="1080" alt="Slide 19: Results Policy with hard speed constraint" loading="lazy">
+        <video src="clips/19-0.mp4" style="left:20.379%;top:22.750%;width:59.242%;height:59.242%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-20">
+        <img src="slides/20.webp" width="1920" height="1080" alt="Slide 20: Results Under the speed limit, the agent completes each stage accurately before moving on. Without speed limit Hooks the handle and drags the door open With speed limit Gripper closes on the handle first (a real grasp), then unlatches and pulls" loading="lazy">
+      </div>
+      <div class="slide" id="slide-21">
+        <img src="slides/21.webp" width="1920" height="1080" alt="Slide 21: Limitations and Future Study Limitations Future Study Every fix to the reward created a new exploit Stage bonus → rushed transitions → EE speed penalty → braking every 3rd step → hard termination) Grasp gets more dynamic as training proceeds A deployment risk Stages only advance. There is no path back after a slipped grasp. The agent doesn’t learn recovery. Hand tuned action ranges and collapsed policy std. Reset from unlocked stages Store state at each transition Sample resets from the buffer Allow stage regression The agent learns how to recover Decay the press reward on a curriculum once HOLD is reliable. Full joint limit action space with pose regularization and per-joint exploration std." loading="lazy">
+      </div>
+      <div class="slide" id="slide-22">
+        <img src="slides/22.webp" width="1920" height="1080" alt="Slide 22: Thank you" loading="lazy">
+      </div>
+    </main>
+    <script>
+      // Play each clip only while it is on screen.
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) e.target.play().catch(() => {});
+        else e.target.pause();
+      }), { threshold: 0.2 });
+      document.querySelectorAll('.slide video').forEach(v => {
+        if (still) v.remove();
+        else io.observe(v);
+      });
+    </script>
+  </body>
+</html>
