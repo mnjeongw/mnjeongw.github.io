@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Internship Summary Presentation - JeongWon (Jade) Moon</title>
+    <meta name="author" content="JeongWon (Jade) Moon">
+    <meta name="description" content="2026 Summer KAIST DRCD Lab research internship summary presentation slides.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="../../stylesheet.css">
+    <style>
+      .deck { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+      .deck-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-bottom: 20px; }
+      .slide { position: relative; margin-bottom: 16px; border: 1px solid #ddd; overflow: hidden; }
+      .slide img { display: block; width: 100%; height: auto; }
+      .slide video { position: absolute; object-fit: fill; }
+      .slide { container-type: inline-size; }
+      .slide .label { position: absolute; left: 13.8%; top: 14.3%; font: 700 1.95cqw Arial, sans-serif; color: #666; }
+    </style>
+  </head>
+
+  <body>
+    <main class="deck">
+      <div class="deck-top">
+        <a href="../../index.html">&larr; JeongWon (Jade) Moon</a>
+      </div>
+      <div class="slide" id="slide-1">
+        <img src="slides/01.webp" width="1920" height="1080" alt="Slide 1: 2026 Summer KAIST DRCD Lab Research Internship Summary Presentation">
+      </div>
+      <div class="slide" id="slide-2">
+        <img src="slides/02.webp" width="1920" height="1080" alt="Slide 2: Timeline (1 week) (3 weeks) Jun 1 Jun 8 Jul 1 Aug 14 (6 weeks) RL Foundations Locomotion: Hound Manipulation: Raipal Piper Door Opening MDP Policy gradients Value function Actor-critic PPO Command velocity tracking in RaiSim Door opening task in Isaac Lab Stagewise Reward Shaping">
+      </div>
+      <div class="slide" id="slide-3">
+        <img src="slides/03.webp" width="1920" height="1080" alt="Slide 3: Timeline (1 week) (3 weeks) Jun 1 Jun 8 Jul 1 Aug 14 (6 weeks) RL Foundations Locomotion: Hound Manipulation: Raipal Piper Door Opening MDP Policy gradients Value function Actor-critic PPO Command velocity tracking in RaiSim Door opening task in Isaac Lab Stagewise Reward Shaping" loading="lazy">
+      </div>
+      <div class="slide" id="slide-4">
+        <img src="slides/04.webp" width="1920" height="1080" alt="Slide 4: Raipal Piper Door Project Objective: A single policy that must complete the entire door opening sequence Robot: Raipal, Piper gripper Simulation &amp; Learning: Isaac Sim / Isaac Lab PPO" loading="lazy">
+      </div>
+      <div class="slide" id="slide-5">
+        <img src="slides/05.webp" width="1920" height="1080" alt="Slide 5: Observation space Component Dim Description Component Dim Description Joint positions 18 Scaled DoF positions Left hand position 3 End-effector position (left) Joint velocities 18 Scaled DoF velocities Stage indicator 4 One-hot encoding of current stage Hinge angle 1 Door opening angle Handle angle 1 Handle rotation angle Grasp point 3 Target grasp position Right hand position 3 End-effector position (right) Total 51" loading="lazy">
+      </div>
+      <div class="slide" id="slide-6">
+        <img src="slides/06.webp" width="1920" height="1080" alt="Slide 6: Action space Property Value Dimension 18 Range [-1, 1]18" loading="lazy">
+      </div>
+      <div class="slide" id="slide-7">
+        <img src="slides/07.webp" width="1920" height="1080" alt="Slide 7: Stagewise Reward Shaping Stage 0 REACH Stage 1 GRASP Stage 2 PULL Stage 3 PUSH Task Reward Reach (6.0) Orientation (4.0) Reach (6.0) Orientation (4.0) Grasp (2.0) Grasp (2.0) Handle angle (6.0) + Hinge angle (6.0) + Hinge velocity (6.0) - Reach (6.0) - Orientation (4.0) Hinge angle (6.0) - Grasp (6.0) - Handle angle (4.0) - Hinge velocity (6.0) Penalty Closed gripper penalty (0.2) Left arm fixed (1.0) Joint vel penalty (0.05) Action smoothness (0.01) Bonus Stage transition bonus (+5.0) rtot = rtask - rpenalty + rstage_transition" loading="lazy">
+      </div>
+      <div class="slide" id="slide-8">
+        <img src="slides/08.webp" width="1920" height="1080" alt="Slide 8: Raipal Piper Door Project Version 1" loading="lazy">
+        <video src="clips/01.mp4" style="left:15.340%;top:23.279%;width:69.320%;height:69.320%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-9">
+        <img src="slides/09.webp" width="1920" height="1080" alt="Slide 9: Original speed" loading="lazy">
+        <video src="clips/02.mp4" style="left:12.842%;top:12.842%;width:74.317%;height:74.317%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <span class="label" aria-hidden="true">Original speed</span>
+      </div>
+      <div class="slide" id="slide-10">
+        <img src="slides/10.webp" width="1920" height="1080" alt="Slide 10: Version 1 Objective: A single policy that must complete the entire door opening sequence Version 2 Objective: A slow, deliberate single policy that must complete the entire door opening sequence" loading="lazy">
+      </div>
+      <div class="slide" id="slide-11">
+        <img src="slides/11.webp" width="1920" height="1080" alt="Slide 11: " loading="lazy">
+      </div>
+      <div class="slide" id="slide-12">
+        <img src="slides/12.webp" width="1920" height="1080" alt="Slide 12: Raipal Piper Door Project Version 2" loading="lazy">
+        <video src="clips/03.mp4" style="left:17.317%;top:23.117%;width:65.367%;height:65.367%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-13">
+        <img src="slides/13.webp" width="1920" height="1080" alt="Slide 13: Version 1 Version 2" loading="lazy">
+        <video src="clips/04.mp4" style="left:53.539%;top:21.713%;width:39.232%;height:58.549%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/05.mp4" style="left:7.229%;top:21.713%;width:39.232%;height:58.549%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-14">
+        <img src="slides/14.webp" width="1920" height="1080" alt="Slide 14: Version 2 Stage 0 REACH: Right arm approaches the handle Stage 1 GRASP: Gripper closes on the handle Stage 2 PULL: Right arm pulls the door open Stage 3 PUSH: Left arm drives it to the final pose Version 3 Stage 0 REACH: Right arm approaches the handle Stage 1 GRASP: Gripper closes on the handle Stage 2 UNLATCH: Rotate the handle to release the latch Stage 3 PULL: Right arm pulls the door open Stage 4 HOLD: Keep the door open" loading="lazy">
+      </div>
+      <div class="slide" id="slide-15">
+        <img src="slides/15.webp" width="1920" height="1080" alt="Slide 15: Observation space (V1) Component Dim Description Component Dim Description Joint positions 18 Scaled DoF positions Left hand position 3 End-effector position (left) Joint velocities 18 Scaled DoF velocities Stage indicator 4 One-hot encoding of current stage Hinge angle 1 Door opening angle Finger contact force 2 Scaled right-finger contact force (magnitude) Handle angle 1 Handle rotation angle Previous action 18 Last commanded action Grasp point 3 Target grasp position Handle in gripper frame 3 Handle position relative to gripper Right hand position 3 End-effector position (right) Gripper handle relative rotation 6 Gripper–handle relative rotation (6D) Total 51" loading="lazy">
+      </div>
+      <div class="slide" id="slide-16">
+        <img src="slides/16.webp" width="1920" height="1080" alt="Slide 16: Observation space (V3) Component Dim Description Component Dim Description Joint positions 18 Scaled DoF positions Left hand position 3 End-effector position (left) Joint velocities 18 Scaled DoF velocities Stage indicator 5 One-hot encoding of current stage Hinge angle 1 Door opening angle Finger contact force 2 Scaled right-finger contact force (magnitude) Handle angle 1 Handle rotation angle Previous action 18 Last commanded action Grasp point 3 Target grasp position Handle in gripper frame 3 Handle position relative to gripper Right hand position 3 End-effector position (right) Gripper handle relative rotation 6 Gripper–handle relative rotation (6D) Total 81" loading="lazy">
+      </div>
+      <div class="slide" id="slide-17">
+        <img src="slides/17.webp" width="1920" height="1080" alt="Slide 17: Stagewise Reward Shaping (V1) Stage 0 REACH Stage 1 GRASP Stage 2 PULL Stage 3 PUSH Task Reward Reach (6.0) Orientation (4.0) Reach (6.0) Orientation (4.0) Grasp (2.0) Grasp (2.0) Handle angle (6.0) + Hinge angle (6.0) + Hinge velocity (6.0) - Reach (6.0) - Orientation (4.0) Hinge angle (6.0) - Grasp (6.0) - Handle angle (4.0) - Hinge velocity (6.0) Penalty Closed gripper penalty (0.2) Left arm fixed (1.0) Joint vel penalty (0.05) Action smoothness (0.01) Bonus Stage transition bonus (+5.0) rtot = rtask - rpenalty + rstage_transition" loading="lazy">
+      </div>
+      <div class="slide" id="slide-18">
+        <img src="slides/18.webp" width="1920" height="1080" alt="Slide 18: Stagewise Reward Shaping (V3) Stage 0 REACH (r_max: 1.0) Stage 1 GRASP (r_max: 1.0) Stage 2 UNLATCH (r_max: 1.0) Stage 3 PULL (r_max: 1.0) Stage 4 HOLD (r_max: 1.0) Task Reward Reach (0.6) Orientation (0.3) Open gripper (0.1) Reach (0.30) Orientation (0.20) + Grasp (0.25) + Close gripper (0.25) - Open gripper Reach (0.25) Orientation (0.10) Grasp (0.10) Close gripper (0.05) + Unlatch (0.30) + Press (0.20) - Close gripper Reach (0.20) Grasp (0.15) Close gripper (0.05) + Orient roll (0.10) + Hinge angle (0.30) + Hinge velocity (0.20) - Orientation Reach (0.20) Grasp (0.15) Close gripper (0.05) Orient roll (0.10) + Hold (0.50) - Hinge angle - Hinge velocity Penalty Joint vel penalty (0.001) Action smoothness (0.003) End effector speed (0.2) Bonus Stage transition bonus ( + 90, 150, 200, 150 ) rtot = rtask * exp(rpenalty) + rstage_transition" loading="lazy">
+      </div>
+      <div class="slide" id="slide-19">
+        <img src="slides/19.webp" width="1920" height="1080" alt="Slide 19: Reward Equations (V3) Reach Hinge angle Orientation Hinge velocity Open gripper Hold Grasp force Stage bonus + 3.0 when advancing stage 0 otherwise Close gripper Joint velocity Unlatch Action smoothness Grip gate End-Effector" loading="lazy">
+      </div>
+      <div class="slide" id="slide-20">
+        <img src="slides/20.webp" width="1920" height="1080" alt="Slide 20: " loading="lazy">
+      </div>
+      <div class="slide" id="slide-21">
+        <img src="slides/21.webp" width="1920" height="1080" alt="Slide 21: Stage Advancement Requirements Stage 0 →Stage 1 (REACH → GRASP) Stage 1 → Stage 2 (GRASP → UNLATCH) Stage 2 → Stage 3 (UNLATCH → PULL) Stage 3 → Stage 4 (PULL → HOLD) Reach Distance &lt; 0.05 m Orientation θpoint &lt;= 20° (target: 90°) θrolll &lt;= 15° (target: 0°) Open gripper qjoint_7 , qjoint_7 &gt;= 0.025 End Effector Speed vee &lt;= 0.10 Reach Distance &lt; 0.05 m Grasp force Fjoint_7, Fjoint_7 &gt; 2.0 N Orientation θpoint &lt;= 20° (target: 90°) θrolll &lt;= 15° (target: 0°) End Effector Speed vee &lt;= 0.10 Reach Distance &lt; 0.05 m Grasp force Fjoint_7, Fjoint_7 &gt; 2.0 N Handle angle θhandle &gt; 34° (Fully turned: 45°) Reach Distance &lt; 0.05 m Grasp force Fjoint_7, Fjoint_7 &gt; 2.0 N Hinge angle θhinge &gt; 85° **Stage advances only after 6 consecutive control steps meet the requirements" loading="lazy">
+      </div>
+      <div class="slide" id="slide-22">
+        <img src="slides/22.webp" width="1920" height="1080" alt="Slide 22: Raipal Piper Door Project Version 3" loading="lazy">
+        <video src="clips/06.mp4" style="left:16.179%;top:25.301%;width:67.641%;height:67.641%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-23">
+        <img src="slides/23.webp" width="1920" height="1080" alt="Slide 23: Version 1 Version 3" loading="lazy">
+        <video src="clips/05.mp4" style="left:7.229%;top:21.713%;width:39.232%;height:58.549%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/07.mp4" style="left:53.539%;top:20.726%;width:39.232%;height:58.549%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-24">
+        <img src="slides/25.webp" width="1920" height="1080" alt="Slide 24: PPO Configuration Version 1 Version 3 Environments 2048 2048 # steps per environment 100 50 Initial standard deviation 1.0 0.15 Desired KL 0.01 0.02 Discount γ 0.99 0.995 Entropy coefficient 0.0 0.001" loading="lazy">
+      </div>
+      <div class="slide" id="slide-25">
+        <img src="slides/26.webp" width="1920" height="1080" alt="Slide 25: Termination 300 iterations 1000 iterations" loading="lazy">
+        <video src="clips/08.mp4" style="left:54.528%;top:21.555%;width:34.045%;height:62.989%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/09.mp4" style="left:11.427%;top:21.555%;width:34.045%;height:62.989%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-26">
+        <img src="slides/27.webp" width="1920" height="1080" alt="Slide 26: Termination v_target = clip(reach distance, 0.05, 0.8)" loading="lazy">
+      </div>
+      <div class="slide" id="slide-27">
+        <img src="slides/28.webp" width="1920" height="1080" alt="Slide 27: Termination" loading="lazy">
+      </div>
+      <div class="slide" id="slide-28">
+        <img src="slides/29.webp" width="1920" height="1080" alt="Slide 28: Termination 1000 iterations 8000 iterations" loading="lazy">
+        <video src="clips/10.mp4" style="left:8.192%;top:26.058%;width:29.382%;height:52.625%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/11.mp4" style="left:38.848%;top:26.058%;width:29.382%;height:52.625%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-29">
+        <img src="slides/30.webp" width="1920" height="1080" alt="Slide 29: Termination" loading="lazy">
+      </div>
+      <div class="slide" id="slide-30">
+        <img src="slides/31.webp" width="1920" height="1080" alt="Slide 30: Termination 4000 iterations 8000 iterations" loading="lazy">
+        <video src="clips/12.mp4" style="left:8.192%;top:26.058%;width:29.382%;height:51.570%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/13.mp4" style="left:38.848%;top:26.058%;width:29.382%;height:51.570%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-31">
+        <img src="slides/32.webp" width="1920" height="1080" alt="Slide 31: Raipal Piper Door Project Version 3 Stage 0 &gt; Stage 1 Stage 0 &gt; Stage 1 &gt; Stage 2 Stage 0 &gt; Stage 1 &gt; Stage 2 &gt; Stage 3" loading="lazy">
+        <video src="clips/14.mp4" style="left:35.567%;top:28.884%;width:29.174%;height:42.233%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/15.mp4" style="left:3.628%;top:28.884%;width:29.174%;height:42.233%" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video src="clips/16.mp4" style="left:67.197%;top:28.884%;width:29.174%;height:42.233%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-32">
+        <img src="slides/33.webp" width="1920" height="1080" alt="Slide 32: Stage 2 UNLATCH (r_max: 1.0) Reach (0.25) Orientation (0.10) Grasp (0.10) Close gripper (0.05) Unlatch (0.30)" loading="lazy">
+        <video src="clips/17.mp4" style="left:25.948%;top:14.970%;width:70.060%;height:70.060%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-33">
+        <img src="slides/34.webp" width="1920" height="1080" alt="Slide 33: Stage 2 UNLATCH (r_max: 1.0) Reach (0.25) Orientation (0.10) Grasp (0.10) Close gripper (0.05) Unlatch (0.30) Press (0.20)" loading="lazy">
+        <video src="clips/18.mp4" style="left:25.948%;top:14.970%;width:70.060%;height:70.060%" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+      <div class="slide" id="slide-34">
+        <img src="slides/35.webp" width="1920" height="1080" alt="Slide 34: Thank you" loading="lazy">
+      </div>
+    </main>
+    <script>
+      // Play each clip only while it is on screen.
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) e.target.play().catch(() => {});
+        else e.target.pause();
+      }), { threshold: 0.2 });
+      document.querySelectorAll('.slide video').forEach(v => {
+        if (still) v.remove();
+        else io.observe(v);
+      });
+    </script>
+  </body>
+</html>
