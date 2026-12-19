@@ -203,6 +203,10 @@ h2 {
   padding: 2.5%;
 }
 
+.bio-text p:not(.bio-links) {
+  text-align: justify;
+}
+
 .bio-photo {
   width: 37%;
   padding: 2.5%;
